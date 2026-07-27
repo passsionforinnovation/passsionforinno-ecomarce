@@ -18,7 +18,8 @@
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #f1f5f9;
             color: #0f172a;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         /* Unique Luxury Glassmorphism Style */
@@ -62,60 +63,91 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
+
+        /* Responsive Breakpoints Adaptations */
+        @media (max-width: 768px) {
+            body {
+                padding: 0.75rem !important;
+                height: auto !important;
+            }
+            header {
+                gap: 0.75rem !important;
+            }
+            main {
+                margin: 0.75rem 0 !important;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            body {
+                padding: 1.25rem !important;
+                height: auto !important;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            body {
+                height: 100vh !important;
+                width: 100vw !important;
+                overflow: hidden !important;
+            }
+        }
     </style>
 </head>
-<body class="h-screen w-screen select-none relative flex flex-col justify-between p-6">
+<body class="select-none relative flex flex-col justify-between p-6">
 
     <!-- 1. FULLSCREEN 3D FLOATING LUXURY OBJECTS BACKGROUND -->
-    <div id="three-canvas" class="absolute inset-0 z-0"></div>
+    <div id="three-canvas" class="absolute inset-0 z-0 pointer-events-none"></div>
 
     <!-- 2. TOP HEADER & MAIN NAVIGATION -->
-    <header class="z-10 w-full flex flex-col md:flex-row justify-between items-center gap-4">
+    <header class="z-10 w-full flex flex-col lg:flex-row justify-between items-center gap-4">
         
         <!-- Brand Title & Tagline -->
-        <div class="aura-glass px-6 py-3 flex items-center gap-4 shrink-0">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-amber-400 flex items-center justify-center text-white shadow-xl shadow-emerald-500/20">
-                <i data-lucide="gem" class="w-6 h-6 animate-pulse"></i>
-            </div>
-            <div>
-                <h1 class="text-base font-black tracking-widest text-slate-900 flex items-center gap-2">
-                    AURA <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold shadow-sm">STORE</span>
-                </h1>
-                <p class="text-[11px] text-emerald-700 font-bold">منصة التجارة الإلكترونية الفاخرة</p>
+        <div class="aura-glass px-6 py-3 flex items-center gap-4 shrink-0 w-full lg:w-auto justify-between lg:justify-start">
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-amber-400 flex items-center justify-center text-white shadow-xl shadow-emerald-500/20">
+                    <i data-lucide="gem" class="w-6 h-6 animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-black tracking-widest text-slate-900 flex items-center gap-2">
+                        AURA <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold shadow-sm">STORE</span>
+                    </h1>
+                    <p class="text-[11px] text-emerald-700 font-bold">منصة التجارة الإلكترونية الفاخرة</p>
+                </div>
             </div>
         </div>
 
         <!-- CENTERED FLOATING NAVIGATION BAR -->
-        <nav class="aura-glass p-2 flex items-center gap-1.5 shadow-2xl overflow-x-auto max-w-full">
-            <button data-module="products" onclick="switchModule('products', event)" class="nav-btn nav-pill-active px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition-all">
+        <nav class="aura-glass p-2 flex items-center gap-1.5 shadow-2xl overflow-x-auto max-w-full w-full lg:w-auto justify-start lg:justify-center">
+            <button data-module="products" onclick="switchModule('products', event)" class="nav-btn nav-pill-active px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition-all shrink-0">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                 <span>المنتجات</span>
             </button>
-            <button data-module="categories" onclick="switchModule('categories', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="categories" onclick="switchModule('categories', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="layers" class="w-4 h-4"></i>
                 <span>التصنيفات</span>
             </button>
-            <button data-module="cart" onclick="switchModule('cart', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="cart" onclick="switchModule('cart', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                 <span>السلة</span>
             </button>
-            <button data-module="checkout" onclick="switchModule('checkout', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="checkout" onclick="switchModule('checkout', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="credit-card" class="w-4 h-4"></i>
                 <span>الدفع</span>
             </button>
-            <button data-module="orders" onclick="switchModule('orders', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="orders" onclick="switchModule('orders', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="package-check" class="w-4 h-4"></i>
                 <span>الطلبات</span>
             </button>
-            <button data-module="coupons" onclick="switchModule('coupons', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="coupons" onclick="switchModule('coupons', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="ticket" class="w-4 h-4"></i>
                 <span>القسائم</span>
             </button>
-            <button data-module="dashboard" onclick="switchModule('dashboard', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="dashboard" onclick="switchModule('dashboard', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                 <span>المؤشرات</span>
             </button>
-            <button data-module="customers" onclick="switchModule('customers', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all">
+            <button data-module="customers" onclick="switchModule('customers', event)" class="nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0">
                 <i data-lucide="users" class="w-4 h-4"></i>
                 <span>العملاء</span>
             </button>
@@ -145,8 +177,8 @@
     <main class="z-10 flex-1 my-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         
         <!-- LEFT/CENTER: LUXURY STOREFRONT SHOWCASE & KPI CARDS -->
-        <div class="lg:col-span-7 xl:col-span-8 flex flex-col justify-center items-center">
-            <div class="aura-glass p-7 w-full max-w-2xl border-amber-300/60 shadow-2xl flex flex-col gap-5 animate-float-luxury">
+        <div class="lg:col-span-7 xl:col-span-8 flex flex-col justify-center items-center w-full">
+            <div class="aura-glass p-5 md:p-7 w-full max-w-2xl border-amber-300/60 shadow-2xl flex flex-col gap-5 animate-float-luxury">
                 
                 <!-- Section Title -->
                 <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
@@ -155,11 +187,11 @@
                             <i data-lucide="trending-up" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="text-sm font-extrabold text-slate-900">مؤشرات الأداء التجارية (Live Commerce KPIs)</h3>
+                            <h3 class="text-xs md:text-sm font-extrabold text-slate-900">مؤشرات الأداء التجارية (Live Commerce KPIs)</h3>
                             <p class="text-[10px] text-slate-500">تحديث فوري لعمليات المتجر الرقمي</p>
                         </div>
                     </div>
-                    <button onclick="toggle3DRotation()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 transition-all text-xs font-bold flex items-center gap-2 border border-slate-200 shadow-sm">
+                    <button onclick="toggle3DRotation()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 transition-all text-xs font-bold flex items-center gap-2 border border-slate-200 shadow-sm shrink-0">
                         <i data-lucide="rotate-3d" class="w-4 h-4 text-blue-600"></i>
                         <span>عالم الـ 3D</span>
                     </button>
@@ -168,14 +200,14 @@
                 <!-- KPI INTERACTIVE CARDS GRID -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     
-                    <!-- 1. المنتجات الأكثر مبيعاً -->
+                    <!-- 1. المنتجات الأكثر مبيَعاً -->
                     <div onclick="openKpiModal('topProducts')" class="aura-glass p-4 product-card-3d flex items-center justify-between bg-white/70">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold shrink-0">
                                 <i data-lucide="crown" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <div class="text-[11px] text-slate-400 font-bold">1. الأكثر مبيعاً</div>
+                                <div class="text-[11px] text-slate-400 font-bold">1. الأكثر مبيَعاً</div>
                                 <div class="text-base font-black text-slate-900 font-mono"><span id="kpi-top-products">842</span> <span class="text-[10px] text-emerald-600 font-normal">قطعة</span></div>
                             </div>
                         </div>
@@ -185,7 +217,7 @@
                     <!-- 2. الطلبات النشطة -->
                     <div onclick="openKpiModal('activeOrders')" class="aura-glass p-4 product-card-3d flex items-center justify-between bg-white/70">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold">
+                            <div class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold shrink-0">
                                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                             </div>
                             <div>
@@ -199,7 +231,7 @@
                     <!-- 3. متوسط قيمة السلة -->
                     <div onclick="openKpiModal('cartValue')" class="aura-glass p-4 product-card-3d flex items-center justify-between bg-white/70">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
+                            <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold shrink-0">
                                 <i data-lucide="dollar-sign" class="w-5 h-5"></i>
                             </div>
                             <div>
@@ -213,7 +245,7 @@
                     <!-- 4. القسائم الفعالة -->
                     <div onclick="openKpiModal('couponsUsage')" class="aura-glass p-4 product-card-3d flex items-center justify-between bg-white/70">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold">
+                            <div class="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold shrink-0">
                                 <i data-lucide="ticket" class="w-5 h-5"></i>
                             </div>
                             <div>
@@ -229,7 +261,7 @@
                 <!-- 5. مخزون الفئات الحصرية (VIP Reserve) -->
                 <div onclick="openKpiModal('stockVip')" class="aura-glass p-4 product-card-3d flex items-center justify-between bg-gradient-to-r from-emerald-50/60 to-amber-50/60 border-amber-300">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-700 flex items-center justify-center font-bold">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-700 flex items-center justify-center font-bold shrink-0">
                             <i data-lucide="award" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -237,23 +269,23 @@
                             <div class="text-sm font-black text-slate-900 font-mono">94.2% <span class="text-[10px] text-emerald-700 font-normal">(متوفر للطلب)</span></div>
                         </div>
                     </div>
-                    <span class="text-[11px] font-bold text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl">جاهز للمعاينة</span>
+                    <span class="text-[11px] font-bold text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl shrink-0">جاهز للمعاينة</span>
                 </div>
 
             </div>
         </div>
 
         <!-- RIGHT SIDE: DYNAMIC MODULE DATA PANEL -->
-        <div class="lg:col-span-5 xl:col-span-4 h-full max-h-[550px]">
+        <div class="lg:col-span-5 xl:col-span-4 h-full max-h-[550px] w-full">
             <div class="aura-glass p-6 h-full flex flex-col justify-between shadow-2xl border-emerald-500/20">
                 
                 <!-- Panel Header -->
                 <div class="flex items-center justify-between pb-4 border-b border-slate-200/60">
-                    <h2 id="panel-title" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <h2 id="panel-title" class="text-xs md:text-sm font-bold text-slate-900 flex items-center gap-2">
                         <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i>
                         <span>إدارة المنتجات (Products Catalogue)</span>
                     </h2>
-                    <span class="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">AURA Live</span>
+                    <span class="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full shrink-0">AURA Live</span>
                 </div>
 
                 <!-- Panel Dynamic Items Container -->
@@ -264,7 +296,7 @@
                 <!-- Panel Footer Button -->
                 <div class="pt-3 border-t border-slate-200/60 flex items-center justify-between">
                     <span class="text-[10px] text-slate-400 font-medium">تحديث فوري للمخزون</span>
-                    <button onclick="triggerNewItem()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs transition-all shadow-lg shadow-emerald-600/30">
+                    <button onclick="triggerNewItem()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs transition-all shadow-lg shadow-emerald-600/30 shrink-0">
                         + إضافة عنصر جديد
                     </button>
                 </div>
@@ -276,7 +308,7 @@
 
     <!-- 4. BOTTOM FOOTER STATUS BAR -->
     <footer class="z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold text-slate-500">
-        <div class="aura-glass px-5 py-2 flex items-center gap-3">
+        <div class="aura-glass px-5 py-2 flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
             <span class="flex items-center gap-1.5 text-emerald-700">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 خوادم التجارة متصلة بالكامل
@@ -285,9 +317,9 @@
             <span>AURA Commerce OS v4.0</span>
         </div>
 
-        <div class="aura-glass px-5 py-2 flex items-center gap-2 text-slate-700 font-mono text-[11px]">
+        <div class="aura-glass px-5 py-2 flex items-center gap-2 text-slate-700 font-mono text-[11px] w-full sm:w-auto justify-center sm:justify-end">
             <i data-lucide="shield-check" class="w-4 h-4 text-amber-500"></i>
-            <span>تشفير مالي آمن SSL 256-Bit Active</span>
+            <span>تشفر مالي آمن SSL 256-Bit Active</span>
         </div>
     </footer>
 
@@ -298,7 +330,7 @@
             <!-- Modal Header -->
             <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
                 <div class="flex items-center gap-3">
-                    <div id="modal-icon-bg" class="w-9 h-9 rounded-xl flex items-center justify-center text-white">
+                    <div id="modal-icon-bg" class="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0">
                         <i id="modal-icon" data-lucide="info" class="w-5 h-5"></i>
                     </div>
                     <h3 id="modal-title" class="text-sm font-bold text-slate-900">تفاصيل</h3>
@@ -397,7 +429,7 @@
 
         const kpiDetailsData = {
             topProducts: {
-                title: "تفاصيل المنتجات الأكثر مبيعاً",
+                title: "تفاصيل المنتجات الأكثر مبيَعاً",
                 icon: "crown",
                 color: "bg-emerald-600",
                 items: [
@@ -493,12 +525,12 @@
             });
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = 'nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all';
+                btn.className = 'nav-btn px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-slate-600 hover:bg-white/60 transition-all shrink-0';
             });
 
             const activeBtn = (evt && evt.currentTarget) ? evt.currentTarget : document.querySelector(`[data-module="${moduleKey}"]`);
             if (activeBtn) {
-                activeBtn.className = 'nav-btn nav-pill-active px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition-all';
+                activeBtn.className = 'nav-btn nav-pill-active px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition-all shrink-0';
             }
 
             lucide.createIcons();
@@ -510,7 +542,7 @@
 
             document.getElementById('modal-title').innerText = data.title;
             const iconBg = document.getElementById('modal-icon-bg');
-            iconBg.className = `w-9 h-9 rounded-xl flex items-center justify-center text-white ${data.color}`;
+            iconBg.className = `w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 ${data.color}`;
             
             const iconElem = document.getElementById('modal-icon');
             iconElem.setAttribute('data-lucide', data.icon);
@@ -526,7 +558,7 @@
                         <div class="font-bold text-slate-900">${item.name}</div>
                         <div class="text-[10px] text-slate-500 font-mono">${item.detail}</div>
                     </div>
-                    <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-amber-600 font-mono font-bold">${item.val}</span>
+                    <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-amber-600 font-mono font-bold shrink-0">${item.val}</span>
                 `;
                 bodyContainer.appendChild(row);
             });
